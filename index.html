@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد فواتير عربي — Arabic Invoice Generator</title>
+<style>
+:root{--ink:#14213d;--gold:#c9a227;--bg:#f6f7fb;--card:#fff;--muted:#667085}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+header{background:var(--ink);color:#fff;border-radius:16px;padding:22px}
+header h1{margin:0 0 6px;font-size:26px}header p{margin:0;color:#d6dbe8}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 2px 10px rgba(20,33,61,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+input,select{width:100%;padding:10px;border:1px solid #d0d5dd;border-radius:10px;font:inherit}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{padding:8px;border-bottom:1px solid #eaecf0;text-align:right}
+th{color:var(--muted);font-size:13px}
+button{background:var(--gold);border:0;color:#14213d;font-weight:700;padding:11px 18px;border-radius:10px;cursor:pointer;font:inherit}
+button.ghost{background:#eef0f6}
+.totals{margin-top:14px;display:grid;gap:6px;font-size:16px}
+.totals .grand{font-size:22px;font-weight:800;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media print{button,.no-print{display:none}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>مولّد فواتير عربي احترافي</h1><p>فواتير RTL جاهزة للطباعة والحفظ PDF — خصومات، ضريبة قيمة مضافة، مدفوع ومتبقٍّ، بلا أي خادم.</p></header>
+
+<section class="card">
+<div class="grid">
+<div><label>اسم المنشأة</label><input id="biz" value="منشأتي التجارية"></div>
+<div><label>اسم العميل</label><input id="client" value="عميل نقدي"></div>
+<div><label>رقم الفاتورة</label><input id="num" value="INV-1001"></div>
+<div><label>العملة</label><select id="cur"><option>ر.س</option><option>ر.ي</option><option>د.إ</option><option>ج.م</option><option>$</option></select></div>
+</div>
+<table><thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>خصم %</th><th>الإجمالي</th><th class="no-print"></th></tr></thead>
+<tbody id="rows"></tbody></table>
+<div class="row no-print"><button class="ghost" id="add">+ إضافة صنف</button></div>
+<div class="grid" style="margin-top:14px">
+<div><label>خصم عام %</label><input id="disc" type="number" value="0" min="0" max="100"></div>
+<div><label>ضريبة %</label><input id="tax" type="number" value="15" min="0"></div>
+<div><label>المدفوع</label><input id="paid" type="number" value="0" min="0"></div>
+</div>
+<div class="totals" id="totals"></div>
+<div class="row no-print"><button onclick="window.print()">طباعة / حفظ PDF</button></div>
+</section>
+<p style="color:var(--muted);font-size:13px">مشروع عرض من عبد العليم الرفيد — أنظمة إدارة وفواتير عربية للمنشآت الصغيرة والمتوسطة.</p>
+</div>
+<script src="invoice.js"></script>
+<script>
+const rows=document.getElementById('rows');
+function addRow(name='',qty=1,price=0,d=0){
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input class="n" value="${name}"></td><td><input class="q" type="number" value="${qty}" min="0"></td><td><input class="p" type="number" value="${price}" min="0" step="0.01"></td><td><input class="d" type="number" value="${d}" min="0" max="100"></td><td class="lt"></td><td class="no-print"><button class="ghost" onclick="this.closest('tr').remove();calc()">حذف</button></td>`;
+  rows.appendChild(tr);
+  tr.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+}
+function calc(){
+  const items=[...rows.children].map(tr=>({qty:+tr.querySelector('.q').value,price:+tr.querySelector('.p').value,discountPct:+tr.querySelector('.d').value}));
+  [...rows.children].forEach((tr,i)=>tr.querySelector('.lt').textContent=formatMoney(lineTotal(items[i]),document.getElementById('cur').value));
+  const t=invoiceTotals(items,{discountPct:+disc.value,taxPct:+tax.value,paid:+paid.value});
+  const c=document.getElementById('cur').value;
+  totals.innerHTML=`<div>المجموع الفرعي: ${formatMoney(t.subtotal,c)}</div><div>الخصم: −${formatMoney(t.discount,c)}</div><div>الضريبة: ${formatMoney(t.tax,c)}</div><div class="grand">الإجمالي: ${formatMoney(t.total,c)}</div><div>المدفوع: ${formatMoney(t.paid,c)} — المتبقي: ${formatMoney(t.due,c)}</div>`;
+}
+document.getElementById('add').onclick=()=>{addRow();calc()};
+['disc','tax','paid','cur'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+addRow('خدمة تصميم موقع',1,500);addRow('استضافة سنوية',1,120);calc();
+</script>
+</body>
+</html>
