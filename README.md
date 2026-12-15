@@ -1,3 +1,26 @@
+<!-- cover-section:start -->
+<p align="center"><img src="docs/cover.png" alt="مولّد الفواتير العربي — Arabic Invoice Generator" width="100%"></p>
+
+## مولّد الفواتير العربي — Arabic Invoice Generator
+
+يحوّل بيانات فاتورة إلى فاتورة عربية RTL أنيقة جاهزة للطباعة وحفظها PDF.
+
+### المشكلة
+فواتير يدوية بطيئة وكتابة المبلغ بالحروف (التفقيط) عرضة للخطأ.
+
+### الحل
+تفقيط تلقائي «ستة وثلاثون ألفاً ومائتان وخمسون ريالاً فقط لا غير» وحسابات Decimal دقيقة مع خصم وضريبة.
+
+### أمثلة ومميزات
+- أصناف وكميات وأسعار، إجمالي رقمي وحرفي، طباعة فورية.
+
+**التقنيات:** Python قياسي فقط، Decimal، HTML للطباعة.
+
+> Turns invoice data into an elegant print-ready Arabic RTL invoice with automatic amount-in-words (tafqeet) and exact Decimal math.
+
+---
+<!-- cover-section:end -->
+
 # مولّد الفواتير العربي — Arabic Invoice Generator
 
 يحوّل بيانات فاتورة (JSON) إلى فاتورة عربية RTL أنيقة جاهزة للطباعة
