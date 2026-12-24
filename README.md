@@ -1,5 +1,8 @@
 # مولّد فواتير عربي — Arabic RTL Invoice Generator
 
+**Live demo:** https://alrfide.github.io/arabic-invoice-generator/
+
+
 ## المشكلة
 المنشآت العربية الصغيرة تحتاج فواتير عربية سليمة الاتجاه (RTL) بخصومات وضريبة قيمة مضافة وحساب المدفوع والمتبقي، دون اشتراكات أو خوادم.
 
