@@ -46,18 +46,18 @@ button.ghost{background:#eef0f6}
 
 <section class="card">
 <div class="grid">
-<div><label>اسم المنشأة</label><input id="biz" value="منشأتي التجارية"></div>
-<div><label>اسم العميل</label><input id="client" value="عميل نقدي"></div>
-<div><label>رقم الفاتورة</label><input id="num" value="INV-1001"></div>
-<div><label>العملة</label><select id="cur"><option>ر.س</option><option>ر.ي</option><option>د.إ</option><option>ج.م</option><option>$</option></select></div>
+<div><label for="biz">اسم المنشأة</label><input id="biz" value="منشأتي التجارية"></div>
+<div><label for="client">اسم العميل</label><input id="client" value="عميل نقدي"></div>
+<div><label for="num">رقم الفاتورة</label><input id="num" value="INV-1001"></div>
+<div><label for="cur">العملة</label><select id="cur"><option>ر.س</option><option>ر.ي</option><option>د.إ</option><option>ج.م</option><option>$</option></select></div>
 </div>
 <table><thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>خصم %</th><th>الإجمالي</th><th class="no-print"></th></tr></thead>
 <tbody id="rows"></tbody></table>
 <div class="row no-print"><button class="ghost" id="add">+ إضافة صنف</button></div>
 <div class="grid" style="margin-top:14px">
-<div><label>خصم عام %</label><input id="disc" type="number" value="0" min="0" max="100"></div>
-<div><label>ضريبة %</label><input id="tax" type="number" value="15" min="0"></div>
-<div><label>المدفوع</label><input id="paid" type="number" value="0" min="0"></div>
+<div><label for="disc">خصم عام %</label><input id="disc" type="number" value="0" min="0" max="100"></div>
+<div><label for="tax">ضريبة %</label><input id="tax" type="number" value="15" min="0"></div>
+<div><label for="paid">المدفوع</label><input id="paid" type="number" value="0" min="0"></div>
 </div>
 <div class="totals" id="totals"></div>
 <div class="row no-print"><button onclick="window.print()">طباعة / حفظ PDF</button></div>
@@ -69,7 +69,7 @@ button.ghost{background:#eef0f6}
 const rows=document.getElementById('rows');
 function addRow(name='',qty=1,price=0,d=0){
   const tr=document.createElement('tr');
-  tr.innerHTML=`<td><input class="n" value="${name}"></td><td><input class="q" type="number" value="${qty}" min="0"></td><td><input class="p" type="number" value="${price}" min="0" step="0.01"></td><td><input class="d" type="number" value="${d}" min="0" max="100"></td><td class="lt"></td><td class="no-print"><button class="ghost" onclick="this.closest('tr').remove();calc()">حذف</button></td>`;
+  tr.innerHTML=`<td><input class="n" aria-label="اسم الصنف" value="${name}"></td><td><input class="q" aria-label="الكمية" type="number" value="${qty}" min="0"></td><td><input class="p" aria-label="سعر الصنف" type="number" value="${price}" min="0" step="0.01"></td><td><input class="d" aria-label="خصم الصنف بالمئة" type="number" value="${d}" min="0" max="100"></td><td class="lt"></td><td class="no-print"><button class="ghost" onclick="this.closest('tr').remove();calc()">حذف</button></td>`;
   rows.appendChild(tr);
   tr.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
 }
